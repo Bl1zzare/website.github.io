@@ -1,0 +1,222 @@
+
+
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sections — 2024/2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--accent:#0ea5a4;--muted:#6b7280;--card:#ffffff;--bg:#f6fbfb}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#0f172a}
+    .wrap{max-width:1100px;margin:28px auto;padding:22px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#34d399,var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .lang button{margin-left:6px;border:none;background:#eefbf9;color:var(--accent);padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:20px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,0.06)}
+    .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .club{border-radius:10px;padding:12px;border:1px solid #e6f3f2}
+    .btn{padding:8px 12px;border-radius:10px;background:var(--accent);color:white;font-weight:600;border:none;cursor:pointer}
+    .btn.alt{background:#eefbf9;color:var(--accent)}
+    input,select{width:100%;padding:8px;border-radius:8px;border:1px solid #e6f3f2}
+    .small{font-size:13px;color:var(--muted)}
+    ul.my{padding-left:16px}
+    ul.my li{display:flex;justify-content:space-between;margin-bottom:6px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:10px;border-bottom:1px solid #eef6f6}
+    th{background:#f0faf9}
+    footer{text-align:center;margin-top:22px;font-size:13px;color:var(--muted)}
+    @media (max-width:980px){.two-col{grid-template-columns:1fr}}
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo">SI</div>
+    <div>
+      <h1 data-i18n="title"></h1>
+      <p class="small" data-i18n="subtitle"></p>
+    </div>
+  </div>
+  <div class="lang">
+    <button onclick="setLang('uk')">UA</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('et')">ET</button>
+  </div>
+</header>
+
+<main class="two-col">
+  <section class="card">
+    <h2 data-i18n="clubs"></h2>
+    <div class="grid-cards" id="clubList"></div>
+  </section>
+
+  <aside>
+    <div class="card" id="profileCard">
+      <h3 data-i18n="login"></h3>
+      <input id="profileName" placeholder="Name" />
+      <input id="profileAge" type="number" min="6" max="18" placeholder="Age" />
+      <input id="profileEmail" type="email" placeholder="Email" />
+      <button class="btn" style="margin-top:10px;width:100%" onclick="loginOrCreate()" data-i18n="enter"></button>
+    </div>
+
+    <div class="card" id="register" style="display:none">
+      <h3 id="welcome"></h3>
+      <select id="clubSelect"></select>
+      <button class="btn" style="margin-top:10px;width:100%" onclick="registerClub()" data-i18n="register"></button>
+
+      <h4 data-i18n="myclubs"></h4>
+      <ul class="my" id="myCourses"></ul>
+
+      <button class="btn alt" style="margin-top:8px;width:100%" onclick="logout()" data-i18n="logout"></button>
+      <button class="btn alt" style="margin-top:6px;width:100%" onclick="deleteProfile()" data-i18n="delete"></button>
+    </div>
+  </aside>
+</main>
+
+<section class="card" style="margin-top:20px">
+  <h2 data-i18n="timetable"></h2>
+  <table>
+    <thead>
+      <tr>
+        <th data-i18n="day"></th>
+        <th data-i18n="club"></th>
+        <th data-i18n="time"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td data-i18n="mon"></td><td>SPIN</td><td>17:00–18:30</td></tr>
+      <tr><td data-i18n="tue"></td><td>English / Ceramics</td><td>16:00–17:20</td></tr>
+      <tr><td data-i18n="wed"></td><td>SPIN / Choir</td><td>16:00–20:30</td></tr>
+      <tr><td data-i18n="thu"></td><td>Estonian club</td><td>15:00–16:20</td></tr>
+      <tr><td data-i18n="fri"></td><td>Math prep</td><td>08:00–08:50</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  © <span id="year"></span> • 2024/2025
+</footer>
+</div>
+
+<script>
+const clubs=[
+{id:'spin',title:'SPIN-treening'},
+{id:'eng',title:'English club'},
+{id:'kera',title:'Ceramics'},
+{id:'koor',title:'Choir'},
+{id:'eesti',title:'Estonian club'},
+{id:'math',title:'Math prep'}
+];
+
+const i18n={
+uk:{
+title:'Секції за інтересами — 2024/2025',
+subtitle:'Локальна система без сервера',
+clubs:'Гуртки',
+login:'Вхід / створення профілю',
+enter:'Увійти',
+register:'Записатись',
+myclubs:'Мої секції',
+logout:'Вийти',
+delete:'Видалити профіль',
+timetable:'Тижневий розклад',
+day:'День',club:'Гурток',time:'Час',
+mon:'Понеділок',tue:'Вівторок',wed:'Середа',thu:'Четвер',fri:'Пʼятниця'
+},
+en:{
+title:'After-school clubs — 2024/2025',
+subtitle:'Local profiles (no backend)',
+clubs:'Clubs',
+login:'Login / create profile',
+enter:'Enter',
+register:'Register',
+myclubs:'My clubs',
+logout:'Logout',
+delete:'Delete profile',
+timetable:'Weekly timetable',
+day:'Day',club:'Club',time:'Time',
+mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday'
+},
+et:{
+title:'Huvitegevused — 2024/2025',
+subtitle:'Kohalik süsteem (serverita)',
+clubs:'Ringid',
+login:'Sisselogimine / profiil',
+enter:'Sisene',
+register:'Registreeru',
+myclubs:'Minu ringid',
+logout:'Logi välja',
+delete:'Kustuta profiil',
+timetable:'Nädalagraafik',
+day:'Päev',club:'Ring',time:'Aeg',
+mon:'Esmaspäev',tue:'Teisipäev',wed:'Kolmapäev',thu:'Neljapäev',fri:'Reede'
+}
+};
+
+function setLang(l){
+localStorage.setItem('lang',l);
+applyLang();
+}
+function applyLang(){
+const l=localStorage.getItem('lang')||'uk';
+document.documentElement.lang=l;
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+el.textContent=i18n[l][el.dataset.i18n];
+});
+}
+applyLang();
+
+clubList.innerHTML=clubs.map(c=>`<div class="club">${c.title}</div>`).join('');
+clubs.forEach(c=>{
+const o=document.createElement('option');
+o.value=c.id;o.textContent=c.title;
+clubSelect.appendChild(o);
+});
+
+function loadProfile(){return JSON.parse(localStorage.getItem('user_profile')||'null')}
+function saveProfile(p){localStorage.setItem('user_profile',JSON.stringify(p))}
+
+function loginOrCreate(){
+const p0=loadProfile();
+const p={name:profileName.value,age:profileAge.value,email:profileEmail.value,registrations:p0?.registrations||[]};
+saveProfile(p);initProfile(p);
+}
+function initProfile(p){
+profileCard.style.display='none';
+register.style.display='block';
+welcome.textContent=`${p.name}`;
+renderMy();
+}
+function registerClub(){
+const p=loadProfile();
+if(!p.registrations.includes(clubSelect.value)){
+p.registrations.push(clubSelect.value);
+saveProfile(p);renderMy();
+}}
+function unregister(id){
+const p=loadProfile();
+p.registrations=p.registrations.filter(x=>x!==id);
+saveProfile(p);renderMy();
+}
+function renderMy(){
+const p=loadProfile();
+myCourses.innerHTML=p.registrations.map(id=>{
+const c=clubs.find(x=>x.id===id);
+return `<li>${c.title}<button class="btn alt" onclick="unregister('${id}')">×</button></li>`;
+}).join('')||'<li class="small">—</li>';
+}
+function logout(){register.style.display='none';profileCard.style.display='block'}
+function deleteProfile(){if(confirm('Delete?')){localStorage.removeItem('user_profile');location.reload()}}
+document.getElementById('year').textContent=new Date().getFullYear();
+if(loadProfile())initProfile(loadProfile());
+</script>
+</body>
+</html>
